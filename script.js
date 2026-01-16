@@ -1,8 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const array = [
+    let array = JSON.parse(localStorage.getItem("array")) || [
         { text: "yo", completed: false },
         { text: "hey", completed: false }
     ];
+
+
+    const localFunc = (() => {
+        localStorage.setItem("array", JSON.stringify(array))
+        // let newArray = localStorage.getItem("array")
+        // const newData = JSON.parse(newArray)
+        // alert(newData[1].text)
+    })
+    localFunc()
+
+
 
     let btn = document.querySelector(".btn")
 
@@ -51,8 +62,8 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
     btn.addEventListener("click", () => {
         let input = document.querySelector(".input")
-        array.push(input.value)
-        console.log(array)
+        array.push({ text: input.value, completed: false })
+        localFunc()
         render();
     })
 
